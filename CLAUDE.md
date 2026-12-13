@@ -61,6 +61,17 @@ LAG_MS=250 JITTER_MS=120 LOSS_PCT=0 node scripts/perf/lag-test.mjs [dist-play]  
 - Sound (`lib/animal-sounds.ts`, `lib/savanna-audio.ts`, `lib/menu-ambience.ts`): all synthesised with Web Audio, no files. Everything goes through `soundBus()` (master, split into ambience and effects; levels saved in localStorage, M mutes). In a round `page.tsx` makes a `FieldAudio` and `WorldScene` feeds it every frame (listener, camera yaw, clock, nearby animals) and calls `call()` for deaths, abilities and alarm calls. `node scripts/sound-check.mjs [seconds]` taps the output in headless Chromium.
 - `safari-food.ts` and `safari-traces.ts` (tracks, trails, vultures) are instanced the same way.
 
+## Roblox version (`roblox/`)
+
+Since 2026-12-13 the owner is turning the game into a Roblox experience. `roblox/` is a separate roblox-ts project
+(TypeScript compiled to Luau, type-checked against `@rbxts/types`) with its own `package.json` and `tsconfig.json`;
+the root tsconfig and eslint ignore it. `cd roblox && npm install && npm run build` compiles to `out/` and packs
+`build/AnimalChain.rbxlx` (`scripts/build-place.mjs`, same layout as `default.project.json` for Rojo); `npm test` runs
+the core-loop numbers (`src/shared/economy.ts`) in Node. No Roblox Studio, Rojo binary or Luau runtime is reachable
+from cloud sessions, so in-engine behaviour is only checked by the owner in Studio. Species numbers and facts are
+ported from `lib/game.ts` / `lib/species-facts.ts`; keep them in step. Gamepass IDs live in `roblox/src/shared/config.ts`.
+See `roblox/README.md`.
+
 ## Project rules from the owner
 
 - Keep wildlife behaviour and movement faithful to the real animals (speeds, stamina, gaits, turning, habitat-based spawning, prey-size matchups); `docs/wildlife-sources.md` separates real facts from game rules.

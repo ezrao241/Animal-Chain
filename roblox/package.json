@@ -1,0 +1,17 @@
+{
+  "name": "animal-chain-roblox",
+  "version": "1.0.0",
+  "description": "Animal Chain for Roblox (roblox-ts)",
+  "scripts": {
+    "build": "rbxtsc && node scripts/build-place.mjs",
+    "test": "node --import ./tests/register.mjs --test tests/economy.test.mjs",
+    "watch": "rbxtsc -w"
+  },
+  "devDependencies": {
+    "@rbxts/compiler-types": "^3.0.0-types.0",
+    "@rbxts/services": "^1.6.0",
+    "@rbxts/types": "^1.0.965",
+    "roblox-ts": "^3.0.0"
+  },
+  "private": true
+}
